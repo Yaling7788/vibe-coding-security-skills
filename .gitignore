@@ -1,0 +1,5 @@
+.DS_Store
+osv-results.json
+.codebase/
+.env
+*.local
