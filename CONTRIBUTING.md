@@ -1,21 +1,19 @@
 # Contributing
 
-Keep skills tool-neutral, concise, and consistent with the privacy and security policies. Use dummy examples, never real credentials, private project names or personal information. Review the full diff and commit author email before publishing. Preserve license attribution.
+Fixes, more ecosystems and clearer wording are welcome.
 
-Run the repository checks locally before contributing:
+- Keep skills tool-neutral: no agent-specific tool names. Any agent that reads `SKILL.md` files should work.
+- Keep each skill short enough to read in a few minutes, and its `description` under about 250 characters.
+- Check every command and flag against the tool's current `--help` or docs. Say which version you checked.
+- Use made-up examples only: no real credentials, project names or personal data.
+- Before opening a pull request, check your commit author email is one you're happy to make public.
+
+Run the checks:
 
 ```sh
-python -m unittest discover -s tests -v
-python scripts/validate_skills.py
+python3 scripts/validate_skills.py
+python3 -m unittest discover -s tests -v
 ```
 
-For secret scanning, install a reviewed, verified release of Gitleaks separately and run from a trusted clone:
-
-```sh
-gitleaks git --redact=100 --log-opts="--all" .
-gitleaks dir --redact=100 .
-```
-
-The checks validate the project's strict metadata convention and static safety guidance. They are not proof that an AI agent will follow it. Use synthetic adversarial test cases when evaluating agent behavior; never provide actual credentials, sensitive data or production access.
-
-For security-sensitive contributions, consult [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md). Do not disclose confidential findings through public issues, commits or review comments.
+The GitHub check also runs [Gitleaks](https://github.com/gitleaks/gitleaks) over the full history to catch
+leaked secrets.

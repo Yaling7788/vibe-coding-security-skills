@@ -1,21 +1,17 @@
 # Security policy
 
+## Reporting a problem
+
+If a skill gives unsafe advice (for example, something that could leak data or run code without approval), or
+you find a problem in this repo's checks, please report it privately: **Security → Report a vulnerability** on
+this repository. If that option isn't available, open an issue asking for a private contact, without details.
+
+Include the file, what goes wrong, and a small made-up example. Don't include real tokens, personal data or
+private code.
+
+This is a volunteer project, so there's no bug bounty or guaranteed response time. Fixes go to the `main` branch.
+
 ## Scope
 
-Report vulnerabilities in these skills, the installation guidance, repository validation tooling, or unsafe instructions that could cause data exposure or unapproved execution. These skills are advisory and depend on the host agent's permissions and compliance; they are not a security product or certification.
-
-## Reporting
-
-Use this repository's **Security → Report a vulnerability** option when private vulnerability reporting is enabled. If it is unavailable, open a public issue asking the maintainers to provide a private reporting channel, with no vulnerability details or sensitive information.
-
-Provide the affected commit or release, skill/file, impact and a minimal synthetic reproduction. Do not include real access tokens, personal information, proprietary source, internal hostnames, private dependency inventories, or any raw sensitive scan output. Do not test against systems you do not own or have authorization to test.
-
-Maintainers should acknowledge, investigate and coordinate disclosure as resources permit. Avoid publishing exploitable details until a fix or coordinated disclosure is appropriate. No bug bounty or response-time guarantee is implied.
-
-## Supported versions
-
-Security fixes are intended for the current maintained default branch. Verify the latest release notes and review immutable revisions before installing. No long-term support commitment is implied.
-
-## Release checks
-
-Before publication, review all reachable Git history and metadata for sensitive information, validate each skill, run tests and dedicated secret scanning, and confirm repository security settings (secret scanning, push protection, private vulnerability reporting and branch protections where available). Signing and publishing releases require maintainer action.
+These skills are advice for AI agents, not a security product. They depend on the agent following them and on
+its own permissions.

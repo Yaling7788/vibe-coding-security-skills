@@ -1,14 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
-- Fixed invalid skill metadata and standardized descriptions as quoted YAML scalars.
-- Made vulnerability scanning fully offline by default with explicit data-destination approval for network access.
-- Hardened dependency installation, provenance, integrity, registry and lifecycle-script guidance.
-- Added scoped permissions, sensitive-content redaction, safe path handling, and partial-result reporting.
-- Clarified third-party telemetry, optional installation, version pins, privacy and advisory limitations.
-- Added a security policy, privacy notice, contribution guidance, release validation and redacted Git history scanning in CI.
+First release.
 
-## Initial version
-
-- Four instruction-only Agent Skills and an AGENTS.md template, under MIT.
+- Four skills: `vibe-coding-guardrails`, `dependency-safety`, `dependency-inventory`, `vulnerability-check`.
+- Offline vulnerability scanning by default, with the one-time database download step.
+- `AGENTS.md` template for agents without skill support.
+- Repository checks: skill format validation, tests, and a Gitleaks secret scan of the full history.
