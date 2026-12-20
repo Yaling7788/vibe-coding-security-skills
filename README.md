@@ -60,17 +60,15 @@ or server needed.
 **Recommended for maximum control:** review the source and copy the four `skills/` folders from a verified
 commit (see manual installation below). No npm installer is required.
 
-Replace `REVIEWED_SOURCE_COMMIT` with the full SHA of the source commit you have reviewed.
-
 **Quick install with the [`skills`](https://github.com/vercel-labs/skills) installer** (supports
 [50+ agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md); asks which ones you use):
 
 ```sh
 # All four skills into the current project, pinned installer and reviewed source commit
-DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false npx skills@1.11.0 add Yaling7788/vibe-coding-security-skills@REVIEWED_SOURCE_COMMIT --skill '*'
+DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false npx skills@1.11.0 add Yaling7788/vibe-coding-security-skills@838b7e5ca5be6e94c04688e9fd891a8824a1f2b8 --skill '*'
 
 # For your user account instead of one project
-DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false npx skills@1.11.0 add Yaling7788/vibe-coding-security-skills@REVIEWED_SOURCE_COMMIT --skill '*' -g
+DISABLE_TELEMETRY=1 npm_config_ignore_scripts=true npm_config_audit=false npx skills@1.11.0 add Yaling7788/vibe-coding-security-skills@838b7e5ca5be6e94c04688e9fd891a8824a1f2b8 --skill '*' -g
 ```
 
 Requires Node.js 22.20 or later. `DISABLE_TELEMETRY=1` (or `DO_NOT_TRACK=1`) opts out of the installer's

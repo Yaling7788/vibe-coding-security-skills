@@ -66,7 +66,7 @@ class StaticPolicyTests(unittest.TestCase):
         self.assertIn("DISABLE_TELEMETRY=1", text)
         self.assertIn("DO_NOT_TRACK=1", text)
         self.assertRegex(text, r"npx skills@\d+\.\d+\.\d+ add")
-        self.assertRegex(text, r"vibe-coding-security-skills@(?:[0-9a-f]{40}|REVIEWED_SOURCE_COMMIT)\b")
+        self.assertRegex(text, r"vibe-coding-security-skills@[0-9a-f]{40}\b")
         self.assertNotIn("npx skills add", text)
         self.assertIn("npm_config_ignore_scripts=true", text)
         self.assertNotIn("osv-scanner@latest", text)
