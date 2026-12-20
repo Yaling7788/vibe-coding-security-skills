@@ -1,13 +1,48 @@
 # Vibe Coding Security Skills
 
-Security habits for AI coding agents, packaged as skills that work in any agent that reads the open
-[Agent Skills](https://agentskills.io) format: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI,
-OpenCode, Windsurf, Cline and more. For agents without skill support, an [`AGENTS.md`](templates/AGENTS.md)
-template carries a short version of the same rules.
+![Vibe Coding Security Skills: dependency safety, offline CVE scans and secret guardrails for any coding agent](assets/social-preview.png)
 
-AI agents write code fast. They also add packages that don't exist or are years out of date, paste secrets into
-files, follow instructions hidden in web pages, and say "done" without running the tests. These skills make your
-agent check before it acts, and tell you what it didn't check.
+**Ship fast with AI, without shipping its mistakes.**
+
+Drop-in security skills for AI coding agents: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI,
+OpenCode, Windsurf, Cline and any other agent that reads the open [Agent Skills](https://agentskills.io) format.
+Your agent checks dependencies, scans for known vulnerabilities, keeps secrets out of code and tells you what it
+didn't check. Plain Markdown, no account, no server.
+
+[![Checks](https://github.com/Yaling7788/vibe-coding-security-skills/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/Yaling7788/vibe-coding-security-skills/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2.svg)](https://agentskills.io)
+[![Works offline](https://img.shields.io/badge/scanning-offline%20by%20default-2ea44f.svg)](#set-up-scanning-once)
+
+[Install](#install) · [The skills](#the-skills) · [Try it](#try-it) · [FAQ](#faq)
+
+## Why
+
+AI agents write code fast. They also:
+
+- add packages that **don't exist**, are **misspelled look-alikes**, or are **years out of date**;
+- paste **API keys and passwords** into files and commits;
+- follow **instructions hidden** in web pages, issues and READMEs;
+- say **"done"** without running the tests or the scan.
+
+You shouldn't have to write a security prompt every time. Install these once and your agent follows the same
+checks on every task:
+
+| Without | With these skills |
+|---|---|
+| `npm install` whatever the model remembers | Checks the package is real, current and official first, installs from the lockfile with scripts off |
+| "Looks secure to me" | Runs OSV-Scanner offline and lists each vulnerable package with the version that fixes it |
+| Secret ends up in a commit | Checks the diff for secrets before committing, and says a leaked key must be rotated |
+| "All tests pass" (they never ran) | Reports every check that didn't run, and why |
+
+```mermaid
+flowchart LR
+    A[AI coding task] --> B[Guardrails]
+    B --> C[Dependency safety]
+    C --> D[Inventory / SBOM]
+    D --> E[Vulnerability check]
+    E --> F[Honest report]
+```
 
 ## The skills
 
@@ -61,14 +96,19 @@ or your agent's docs.
 
 After that, scans run fully offline. Refresh the database the same way before a release.
 
-## Use it
+## Try it
 
-Skills load when the task matches. You can also ask directly:
+Skills load by themselves when the task matches. Or paste one of these into your agent:
 
-- "Run a vulnerability check on this repo."
-- "I want to add a PDF library. Follow dependency-safety."
-- "Make a dependency inventory of this project."
-- "Before I commit, check the diff against the guardrails."
+| Situation | Ask your agent |
+|---|---|
+| Adding a library | "I want to add a PDF library. Follow dependency-safety." |
+| Before a release | "Run a vulnerability check on this repo and tell me what to upgrade." |
+| Auditing a vibe-coded app | "Review this project against the guardrails: secrets, injection, authorization." |
+| Producing an SBOM | "Make a dependency inventory of this project." |
+| Reviewing an AI change | "Check this diff against the guardrails before I commit." |
+
+A scan report looks like this:
 
 ```
 Vulnerability check: my-app @ 3f2a1c9, osv-scanner 2.x, offline (database 2026-01-01)
@@ -79,20 +119,44 @@ Result: 1 vulnerable package, 5 vulnerabilities (0 critical, 3 high, 2 medium, 0
 | High 7.2 | lodash (npm) | 4.17.15   | 4.17.21 | CVE-2021-23337 | package-lock.json |
 ```
 
-## Limits
+And when something couldn't be checked, it says so instead of calling it clean:
 
-- These are instructions for an AI agent, not a security product. They make mistakes less likely; only things
-  you turn on (lockfiles, CI checks, branch protection) enforce anything.
-- Scanners only know **published** vulnerabilities, and only in dependencies they can read from lockfiles.
-- Offline mode covers the scanner. Your agent, package manager and installer still use the network as they
-  normally do. See [PRIVACY.md](PRIVACY.md).
+```
+Vulnerability check: NOT RUN (offline database not downloaded yet)
+Next step: download it once (needs your OK), then scan again
+```
+
+## FAQ
+
+**Is this a security product?** No. It's a set of instructions that make your agent's mistakes less likely.
+Only things you turn on (permissions, sandboxing, lockfiles, CI checks, branch protection) enforce anything.
+
+**Does it stop prompt injection?** It teaches the agent to treat outside text as data and to ask before risky
+actions. Instructions alone can't reliably stop prompt injection, so keep your agent's permissions tight.
+
+**What does the vulnerability check find?** Published vulnerabilities in dependencies it can read from
+lockfiles and container images. Not malware, not unknown flaws, not bugs in your own code.
+
+**Does my code leave my machine?** Not because of these skills. Scans run offline by default; the one-time
+database download sends no package names. Your agent, package manager and installer use the network as they
+normally do. See [PRIVACY.md](PRIVACY.md).
+
+**Which agents does it work with?** Any agent that reads `SKILL.md` files (Claude Code, Codex, Cursor, Copilot,
+Gemini CLI and many more). For others, use the [`AGENTS.md`](templates/AGENTS.md) template.
 
 ## See also
 
-- [OSV-Scanner GitHub Action](https://github.com/google/osv-scanner-action): run the check on pull requests and weekly.
+- [OSV-Scanner GitHub Action](https://github.com/google/osv-scanner-action): run the check on every pull request and weekly.
 - [Superpowers](https://github.com/obra/superpowers): brainstorm, plan and build with a review after each step.
+- [Everything Claude Code](https://github.com/affaan-m/ECC): coding-style, testing and review rules for many languages.
 
-## Contributing and license
+## Contributing
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
-[MIT](LICENSE).
+Ideas, fixes and support for more ecosystems are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[SECURITY.md](SECURITY.md).
+
+If these skills save you from a bad package or a leaked key, a ⭐ helps other people building with AI find them.
+
+## License
+
+[MIT](LICENSE)
