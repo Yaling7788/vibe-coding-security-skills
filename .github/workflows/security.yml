@@ -40,3 +40,13 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/gitleaks" git --redact=100 --log-opts="--all" .
           "$RUNNER_TEMP/gitleaks" dir --redact=100 .
+
+  scanner-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Real offline scanner and SBOM on synthetic fixtures
+        run: python3 -B scripts/osv_smoke_test.py

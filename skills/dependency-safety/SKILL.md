@@ -1,6 +1,6 @@
 ---
 name: dependency-safety
-description: "Use before adding, removing or upgrading any dependency, package, base image, CI action or agent skill, or when reviewing a lockfile diff. Prefer what exists, verify packages are real and official, stay current, report every change."
+description: "Use for software supply chain security before adding, removing or upgrading any dependency, package, base image, CI action or agent skill, or when reviewing a lockfile diff. Prefer what exists, verify packages are real and official, stay current, report every change."
 ---
 
 # Dependency safety
@@ -47,8 +47,12 @@ Write **unknown** for anything you couldn't check. Unknown is never clean.
     dependency list to the registry)
   - pnpm: `pnpm install --frozen-lockfile --ignore-scripts`
   - Go: `go mod download` then `go mod verify`
-  - Python: a fully pinned, hash-checked requirements file with `pip install --require-hashes -r requirements.txt`
-- Install in an environment without production credentials.
+  - Python: use fully pinned, hash-checked wheels with
+    `python -m pip install --require-hashes --only-binary=:all: -r requirements.txt`. If wheels are
+    unavailable, stop and ask before allowing source builds or build hooks; isolate approved builds.
+- Install in an environment without production credentials; restrict egress to approved registries.
+  Configure explicit registry mappings for private namespaces; never fall back to a public registry for
+  private packages or mix untrusted indexes. Verify resolved URLs and integrity hashes before install.
 - Pin container images by digest, and CI actions and agent skills by commit SHA. Pinned means reproducible,
   not safe: review updates.
 - **Stay current.** Update lockfiles often and prefer the newest supported release. Never keep a

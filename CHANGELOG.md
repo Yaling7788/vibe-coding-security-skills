@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- Strict offline database setup; explicit network and approval boundaries.
+- Pinned installer and reviewed source commit; manual installation recommended.
+- Safer Python wheel installation, private registry mapping and validated scan/SBOM output paths.
+- Explicit SBOM coverage and version validation; security instructions distinguished from enforcement.
+- Expanded regression tests and network-denied OSV-Scanner CI smoke testing with synthetic data.
+
 ## 0.1.0
 
 First release.
